@@ -13,6 +13,15 @@
 
 **About the name.** The models from this project are called **Dianoia**, made by **T2 Lab**. Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. All of them are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) (Apache-2.0), which keeps its own license. This repo does not include any weights.
 
+## Meet Dianoia
+
+**A Korean step-by-step reasoning model that is trained and run on one 8 GB GPU.**
+
+- **What it is:** T2 Lab's model family, built on Qwen3.6-35B-A3B (a 35B Mixture-of-Experts model with 3B active parameters). It is tuned to work through Korean problems step by step and finish with a clear answer, in fewer tokens.
+- **Where it runs:** everything in this repo, training included, was done on one home PC with an RTX 3070 8 GB and 16 GB of RAM.
+- **How it is built:** every change is measured against the original model on the same questions, with paired tests, before deciding whether to keep it.
+- **Where it is going:** better judgment about when to call tools, and knowledge the model can keep inside itself instead of looking it up.
+
 ## How it started
 
 My PC is ordinary: RTX 3070 8 GB, 16 GB RAM, Ryzen 5 5600X. Plenty of people *run* 35B models on hardware like this. I wanted to know the next thing: **can this PC actually train one?**
