@@ -11,7 +11,19 @@
 
 > A personal research log: adding a LoRA to Qwen3.6-35B-A3B (MoE) so it solves Korean exam questions step by step, better and shorter.
 
-**About the name.** The models from this project are called **Dianoia**, made by **T2 Lab**. Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. All of them are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) (Apache-2.0), which keeps its own license. This repo does not include any weights.
+**About the name.** The models from this project are called **Dianoia**, made by **T2 Lab** (Tak2's lab). Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. All of them are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) (Apache-2.0), which keeps its own license. This repo does not include any weights.
+
+## T2 Lab
+
+**T2 Lab is Tak2's lab.** There is no institute and no server room. The whole lab is one computer on a desk at home (RTX 3070 8 GB, 16 GB RAM), and Tak2 alone sets the research direction.
+
+It started with a small question: "Will a 35B model even run on this PC?" Splitting the experts across GPU, RAM and SSD made it run (posts 1 - 2). Once it ran, I wanted it smarter, so I added Korean knowledge and a "learn it from one mention" memory (posts 3 - 4). Next came real layer training on 8 GB, which the usual tools can't do, and the exam-solving adapter that came out of it (posts 5 - 6, 9). Merging public fine-tunes, mixed quantization and distillation from teacher models then produced the current baseline model (posts 10 - 11). Now the lab is rebuilding its measurements from scratch and moving on to keeping new knowledge inside the model itself (posts 13 - 16).
+
+T2 Lab works by three rules.
+
+- **Every change is paired against the original.** Same questions, same settings, side by side with the base model. A difference inside the noise is not called an improvement.
+- **Failures get published too.** Experiments that didn't work, and numbers that were written down wrong and later corrected, stay in the posts. Only the core ideas are marked [비공개] (withheld).
+- **Research keeps running while people sleep.** AI agents run experiments overnight. Their mistakes go into a ledger, and repeated ones become code checks (post 17). Tak2 sets the direction and makes the final calls.
 
 ## Meet Dianoia
 
