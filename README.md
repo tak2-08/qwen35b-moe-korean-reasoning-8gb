@@ -1,14 +1,17 @@
-# I fine-tuned a 35B model on an 8 GB GPU
+# Dianoia: I fine-tuned a 35B model on an 8 GB GPU
 
 **English** | [한국어](README.ko.md)
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+![Model](https://img.shields.io/badge/model-Dianoia--1%2035B--A3B-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
 ![Engine](https://img.shields.io/badge/engine-llama.cpp-orange)
 
 > A personal research log: adding a LoRA to Qwen3.6-35B-A3B (MoE) so it solves Korean exam questions step by step, better and shorter.
+
+**About the name.** The models from this project are called **Dianoia**, made by **T2 Lab**. Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. All of them are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) (Apache-2.0), which keeps its own license. This repo does not include any weights.
 
 ## How it started
 
@@ -111,7 +114,7 @@ Every benchmark dropped slightly except Korean reading, which went up. The adapt
 
 ## The road here
 
-Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as 8 posts (in Korean): **→ [research log](research/README.md)**
+Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as a series of research posts (in Korean, 17 so far): **→ [research log](research/README.md)**
 
 The full technical report (method, every measurement, limitations) is in **[REPORT.md](REPORT.md)**.
 
@@ -119,7 +122,7 @@ The full technical report (method, every measurement, limitations) is in **[REPO
 
 - `src/`: training and evaluation pipeline (code map in REPORT.md §7)
 - `REPORT.md`: technical report
-- `research/`: 8 step-by-step research posts
+- `research/`: step-by-step research posts (17 so far)
 - **Not included:** model weights, the adapter, training data, and how the data was collected
   - Training data: about 2,900 private Korean step-by-step solutions made with several teacher LLMs, filtered by automatic answer matching and repetition-loop filtering.
 
@@ -135,4 +138,4 @@ See [CITATION.cff](CITATION.cff) (GitHub shows a "Cite this repository" button).
 
 ## License
 
-CC BY-NC 4.0: non-commercial research and education only. See [LICENSE](LICENSE). The base model and llama.cpp keep their own licenses.
+CC BY-NC 4.0: non-commercial research and education only. See [LICENSE](LICENSE). The base model (Qwen3.6-35B-A3B, Apache-2.0) and llama.cpp (MIT) keep their own licenses. "Dianoia" is this project's model name and does not change those licenses.

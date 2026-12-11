@@ -1,14 +1,17 @@
-# 8GB 그래픽카드로 35B 모델을 학습시켜 봤다
+# Dianoia: 8GB 그래픽카드로 35B 모델을 학습시켜 봤다
 
 [English](README.md) | **한국어**
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
+![Model](https://img.shields.io/badge/model-Dianoia--1%2035B--A3B-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
 ![Engine](https://img.shields.io/badge/engine-llama.cpp-orange)
 
 > Qwen3.6-35B-A3B(MoE)에 LoRA를 붙여 한국어 시험 문제를 단계별로 더 잘 풀게 만든 개인 연구 기록
+
+**이름에 대해.** 이 프로젝트에서 만드는 모델의 이름은 **Dianoia(디아노이아)**이고, 만든 곳은 **T2 Lab**이다. 플라톤이 "단계를 밟아 따져 가는 사고"를 부른 말이다. 버전은 기본판 `Dianoia-1 35B-A3B`, 추론 특화판 `Dianoia-1 35B-A3B-R` 방식으로 적는다. 모두 [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)(Apache-2.0)를 바탕으로 하며, 기본 모델은 원래 라이선스를 그대로 따른다. 이 저장소에는 가중치가 들어 있지 않다.
 
 ## 시작은 이랬다
 
@@ -115,7 +118,7 @@ MoE 모델 무게의 대부분은 "전문가(routed expert)"들이다. 이걸 GP
 
 ## 여기까지 오는 길
 
-처음부터 학습을 노린 건 아니었다. 큰 모델을 이 컴퓨터에서 어떻게든 돌려 보는 데서 시작해서, 지식을 붙이고, 한 번 듣고 기억하게 만들고, 결국 가중치까지 건드리게 됐다. 그 과정을 8편으로 남겨 뒀다. **→ [연구 기록 모음](research/README.md)**
+처음부터 학습을 노린 건 아니었다. 큰 모델을 이 컴퓨터에서 어떻게든 돌려 보는 데서 시작해서, 지식을 붙이고, 한 번 듣고 기억하게 만들고, 결국 가중치까지 건드리게 됐다. 그 과정을 연구 기록으로 남겨 뒀다(지금까지 17편). **→ [연구 기록 모음](research/README.md)**
 
 전체 기술 보고서(방법, 모든 측정값, 한계)는 **[REPORT.md](REPORT.md)**에 있다.
 
@@ -123,7 +126,7 @@ MoE 모델 무게의 대부분은 "전문가(routed expert)"들이다. 이걸 GP
 
 - `src/`: 학습·평가 파이프라인 (코드 지도는 REPORT.md §7)
 - `REPORT.md`: 기술 보고서
-- `research/`: 단계별 연구 기록 8편
+- `research/`: 단계별 연구 기록 (지금까지 17편)
 - **없는 것:** 모델 가중치, 어댑터, 학습 데이터, 데이터를 모은 과정
   - 학습 데이터는 여러 교사 LLM으로 만든 비공개 한국어 단계별 풀이 약 2,900개다. 자동 정답 대조와 반복 루프 필터로 걸렀다.
 
@@ -139,4 +142,4 @@ MoE 모델 무게의 대부분은 "전문가(routed expert)"들이다. 이걸 GP
 
 ## 라이선스
 
-CC BY-NC 4.0. 비상업적 연구·교육 목적으로만 쓸 수 있다. [LICENSE](LICENSE) 참고. 기본 모델과 llama.cpp는 각자의 라이선스를 따른다.
+CC BY-NC 4.0. 비상업적 연구·교육 목적으로만 쓸 수 있다. [LICENSE](LICENSE) 참고. 기본 모델(Qwen3.6-35B-A3B, Apache-2.0)과 llama.cpp(MIT)는 각자의 라이선스를 따른다. "Dianoia"는 이 프로젝트의 모델 이름일 뿐이고 그 라이선스를 바꾸지 않는다.
